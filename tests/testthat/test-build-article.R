@@ -168,6 +168,13 @@ test_that("can control math mode", {
   suppressMessages(path <- build_article("math", pkg))
   html <- xml2::read_html(path)
   expect_equal(xpath_length(html, ".//span[contains(@class, 'math')]"), 1)
+  expect_equal(
+    xpath_length(
+      html,
+      "//head/script[contains(., 'window.MathJax')]/following-sibling::script[contains(@src, '/mathjax@')]"
+    ),
+    1
+  )
 
   pkg$meta$template$`math-rendering` <- "katex"
   suppressMessages(init_site(pkg))

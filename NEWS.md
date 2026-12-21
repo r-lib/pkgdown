@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* Articles that use MathJax now render TeX commands that require automatically loaded extensions (@M-Colley, #3037).
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.
