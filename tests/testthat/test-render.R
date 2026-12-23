@@ -60,3 +60,23 @@ test_that("check_opengraph validates inputs", {
     data_open_graph_(list(image = 1))
   })
 })
+
+test_that("favicon SVG link uses straight quotes", {
+  pkg <- local_pkgdown_site()
+  dir_create(path_favicons(pkg))
+
+  pkg$bs_version <- 3
+  html <- render_page_html(pkg, "title-body")
+  expect_equal(
+    xpath_attr(html, ".//head//link[@href='favicon.svg']", "type"),
+    "image/svg+xml"
+  )
+
+  pkg$bs_version <- 5
+  suppressMessages(init_site(pkg))
+  html <- render_page_html(pkg, "title-body")
+  expect_equal(
+    xpath_attr(html, ".//head//link[@href='favicon.svg']", "type"),
+    "image/svg+xml"
+  )
+})
