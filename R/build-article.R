@@ -236,6 +236,10 @@ rmarkdown_setup_pkgdown <- function(
     }
   }
 
+  # The hooks above are sent to a new process for every article, and take this
+  # environment with them, so don't let it hold on to all of the package's Rd
+  rm(pkg, data, env)
+
   list(format = format, options = NULL)
 }
 
