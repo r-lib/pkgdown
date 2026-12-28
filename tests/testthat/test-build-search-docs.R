@@ -40,7 +40,7 @@ test_that("build_search_index() has expected structure", {
   suppressMessages(init_site(pkg))
   suppressMessages(build_home_index(pkg))
 
-  expect_snapshot(str(build_search_index(pkg)))
+  expect_snapshot(str(build_search_index(pkg)), transform = normalize_str)
 })
 
 test_that("build sitemap only messages when it updates", {

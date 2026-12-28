@@ -196,7 +196,7 @@
            
           <span class="caret"></span>
         </a>
-        <ul class="dropdown-menu" role="menu">
+        <ul class="dropdown-menu">
           <li>
             <a href="articles/linking.html">Auto-linking</a>
           </li>
