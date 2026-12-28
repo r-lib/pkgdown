@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* The footer is now converted from markdown once per session, instead of starting two Pandoc processes for every page.
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.
