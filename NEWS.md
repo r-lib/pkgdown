@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* `build_article()` no longer sends the complete package data, including all parsed Rd files, to the process that renders each article. This makes building articles faster for packages with many topics.
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.

@@ -440,3 +440,15 @@ test_that("html widgets get needed css/js", {
   expect_true("diffviewer.css" %in% path_file(css))
   expect_true("diffviewer.js" %in% path_file(js))
 })
+
+test_that("output format doesn't include pkg", {
+  pkg <- local_pkgdown_site()
+  format_size <- function(pkg) {
+    format <- rmarkdown_setup_pkgdown(pkg)$format
+    length(serialize(format, NULL))
+  }
+
+  size <- format_size(pkg)
+  pkg$padding <- rep(0, 1e6)
+  expect_equal(format_size(pkg), size, tolerance = 0.01)
+})
