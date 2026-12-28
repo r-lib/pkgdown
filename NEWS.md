@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* `build_search()` removes stop words about nine times faster, which matters for sites with a lot of text.
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.
