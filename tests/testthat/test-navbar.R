@@ -221,7 +221,9 @@ test_that("navbar doesn't render article descriptions", {
     c("---", "title: A", "description: '*a*'", "---")
   )
 
-  local_mocked_bindings(markdown_text_block = function(...) abort("Rendered"))
+  local_mocked_bindings(markdown_text_block = function(...) {
+    cli::cli_abort("Rendered")
+  })
   expect_equal(
     navbar_articles(pkg)$articles,
     menu_link("Articles", "articles/index.html")
