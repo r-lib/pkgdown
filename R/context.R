@@ -93,8 +93,21 @@ context_set_scoped <- function(name, value, scope = parent.frame()) {
 }
 
 article_index <- function(pkg) {
+  # as_pkgdown() caches this. It is a pure function of pkg$vignettes, which is
+  # set once there and never modified, so the cache cannot go stale. Without
+  # it, section_init() recomputes the whole index for every article built,
+  # which is quadratic in the number of articles: path_rel() over several
+  # thousand paths costs a fraction of a second, and build_articles() pays it
+  # once per article even when every article is up to date and skipped.
+  if (!is.null(pkg$article_index)) {
+    return(pkg$article_index)
+  }
+  make_article_index(pkg$vignettes)
+}
+
+make_article_index <- function(vignettes) {
   set_names(
-    path_rel(pkg$vignettes$file_out, "articles"),
-    pkg$vignettes$name
+    path_rel(vignettes$file_out, "articles"),
+    vignettes$name
   )
 }

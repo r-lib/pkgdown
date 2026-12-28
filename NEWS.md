@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* `build_articles()` no longer rebuilds the article index once per article. `as_pkgdown()` now caches it, so a site with many articles spends far less time in `build_articles(lazy = TRUE)` when its articles are already up to date.
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.

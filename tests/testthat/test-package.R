@@ -159,3 +159,18 @@ test_that("as_pkgdown sets language", {
     "en-GB"
   )
 })
+
+test_that("as_pkgdown() caches the article index", {
+  pkg <- as_pkgdown(test_path("assets/articles-images"))
+
+  # The cache must agree with computing it from scratch: build_article() takes
+  # the cached value for downlit's article links, so a stale or differently
+  # shaped cache would silently mislink every article.
+  expect_equal(article_index(pkg), make_article_index(pkg$vignettes))
+  expect_equal(pkg$article_index, make_article_index(pkg$vignettes))
+
+  # A pkg object without the cache still works, so callers that build one by
+  # hand (including older fixtures) are unaffected.
+  pkg$article_index <- NULL
+  expect_equal(article_index(pkg), make_article_index(pkg$vignettes))
+})
