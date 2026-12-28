@@ -299,11 +299,14 @@ data_articles <- function(pkg = ".", is_index = FALSE, call = caller_env()) {
   external <- config_pluck_external_articles(pkg, call = call)
   articles <- rbind(internal, external)
 
-  articles$description <- lapply(
-    articles$description,
-    markdown_text_block,
-    pkg = pkg
-  )
+  # Each description is a call to pandoc, and only the index shows them
+  if (is_index) {
+    articles$description <- lapply(
+      articles$description,
+      markdown_text_block,
+      pkg = pkg
+    )
+  }
 
   # Hack data structure so we can use select_topics()
   articles$alias <- as.list(articles$name)

@@ -1,5 +1,7 @@
 # pkgdown (development version)
 
+* Building the navbar no longer renders the description of every article with Pandoc. This happened once per page, so sites with an `articles` index and article descriptions now build much faster.
+
 # pkgdown 2.2.1
 
 * Test fix for `R CMD check`.
