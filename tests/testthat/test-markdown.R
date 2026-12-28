@@ -82,7 +82,7 @@ test_that("markdown_text_block() converts the same text only once", {
   expect_null(markdown_text_block(pkg, ""))
 
   local_mocked_bindings(
-    convert_markdown_to_html = function(...) abort("Converted")
+    convert_markdown_to_html = function(...) cli::cli_abort("Converted")
   )
   expect_equal(markdown_text_block(pkg, text), first)
   expect_null(markdown_text_block(pkg, ""))
