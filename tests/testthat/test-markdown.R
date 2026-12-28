@@ -71,3 +71,21 @@ test_that("preserves ANSI characters", {
     markdown_text(pkg, sprintf("prefer %s", cli::col_blue("a")))
   )
 })
+
+test_that("markdown_text_block() converts the same text only once", {
+  skip_if_no_pandoc()
+  pkg <- list(meta = list())
+  text <- "Some *cached* text and $x$"
+
+  first <- markdown_text_block(pkg, text)
+  expect_match(first, "<em>cached</em>", fixed = TRUE)
+
+  local_mocked_bindings(
+    convert_markdown_to_html = function(...) abort("Converted")
+  )
+  expect_equal(markdown_text_block(pkg, text), first)
+
+  # but not if the output could be different
+  pkg$meta$template$`math-rendering` <- "katex"
+  expect_error(markdown_text_block(pkg, text), "Converted")
+})

@@ -29,14 +29,25 @@ markdown_text_inline <- function(
 }
 
 markdown_text_block <- function(pkg, text, ...) {
+  # Some text, like the footer, is rendered for every page, and each conversion
+  # starts a pandoc process
+  key <- hash(list(text, config_math_rendering(pkg), ...))
+  if (env_has(markdown_cache, key)) {
+    return(env_get(markdown_cache, key))
+  }
+
   html <- markdown_text(pkg, text, ...)
   if (is.null(html)) {
     return()
   }
 
   children <- xml2::xml_children(xml2::xml_find_first(html, ".//body"))
-  paste0(as.character(children, options = character()), collapse = "")
+  out <- paste0(as.character(children, options = character()), collapse = "")
+  env_poke(markdown_cache, key, out)
+  out
 }
+
+markdown_cache <- new_environment()
 
 markdown_body <- function(pkg, path, strip_header = FALSE) {
   xml <- markdown_path_html(pkg, path, strip_header = strip_header)
