@@ -210,3 +210,20 @@ test_that("dropdowns on right are right-aligned", {
   )
   expect_equal(xpath_attr(left, ".//ul", "class"), "dropdown-menu")
 })
+
+test_that("navbar doesn't render article descriptions", {
+  pkg <- local_pkgdown_site(
+    meta = list(articles = list(list(title = "All", contents = "a")))
+  )
+  pkg <- pkg_add_file(
+    pkg,
+    "vignettes/a.Rmd",
+    c("---", "title: A", "description: '*a*'", "---")
+  )
+
+  local_mocked_bindings(markdown_text_block = function(...) abort("Rendered"))
+  expect_equal(
+    navbar_articles(pkg)$articles,
+    menu_link("Articles", "articles/index.html")
+  )
+})

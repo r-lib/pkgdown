@@ -68,7 +68,7 @@ test_that("data_articles includes external articles", {
   pkg <- pkg_add_file(pkg, "vignettes/a.Rmd")
   pkg <- pkg_add_file(pkg, "vignettes/b.Rmd")
 
-  articles <- data_articles(pkg)
+  articles <- data_articles(pkg, is_index = TRUE)
   expect_equal(articles$name, c("a", "b", "c"))
   expect_equal(articles$internal, rep(FALSE, 3))
   expect_equal(articles$description, list(NULL, NULL, "<p><em>c</em></p>"))
