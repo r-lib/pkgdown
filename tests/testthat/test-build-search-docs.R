@@ -82,3 +82,8 @@ test_that("sitemap excludes redirects", {
   suppressMessages(build_redirects(pkg))
   expect_equal(get_site_paths(pkg), character())
 })
+
+test_that("strip_stop_words() removes whole words, including contractions", {
+  expect_equal(strip_stop_words("It's what the cat didn't eat"), "cat eat")
+  expect_equal(strip_stop_words("the_a a.b théa"), "the_a .b théa")
+})
