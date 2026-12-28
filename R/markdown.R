@@ -38,6 +38,7 @@ markdown_text_block <- function(pkg, text, ...) {
 
   html <- markdown_text(pkg, text, ...)
   if (is.null(html)) {
+    env_poke(markdown_cache, key, NULL)
     return()
   }
 

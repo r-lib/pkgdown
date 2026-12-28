@@ -79,11 +79,13 @@ test_that("markdown_text_block() converts the same text only once", {
 
   first <- markdown_text_block(pkg, text)
   expect_match(first, "<em>cached</em>", fixed = TRUE)
+  expect_null(markdown_text_block(pkg, ""))
 
   local_mocked_bindings(
     convert_markdown_to_html = function(...) abort("Converted")
   )
   expect_equal(markdown_text_block(pkg, text), first)
+  expect_null(markdown_text_block(pkg, ""))
 
   # but not if the output could be different
   pkg$meta$template$`math-rendering` <- "katex"
