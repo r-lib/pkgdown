@@ -104,7 +104,7 @@ as_pkgdown <- function(pkg = ".", override = list()) {
   pkg$topics <- package_topics(src_path)
   pkg$tutorials <- package_tutorials(src_path, meta)
   pkg$vignettes <- package_vignettes(src_path)
-  pkg$article_index <- make_article_index(pkg$vignettes)
+  pkg$article_index <- article_index(pkg)
 
   pkg
 }
