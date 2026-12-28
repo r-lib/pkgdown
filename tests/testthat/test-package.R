@@ -159,3 +159,13 @@ test_that("as_pkgdown sets language", {
     "en-GB"
   )
 })
+
+test_that("as_pkgdown() caches the article index", {
+  pkg <- as_pkgdown(test_path("assets/articles-images"))
+
+  # build_article() hands this to downlit for article links, so a cache that
+  # disagreed with a fresh computation would mislink articles rather than error.
+  uncached <- pkg
+  uncached$article_index <- NULL
+  expect_equal(pkg$article_index, article_index(uncached))
+})

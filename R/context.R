@@ -93,7 +93,10 @@ context_set_scoped <- function(name, value, scope = parent.frame()) {
 }
 
 article_index <- function(pkg) {
-  set_names(
+  # Cached by as_pkgdown(): section_init() calls this for every article built,
+  # before build_article()'s lazy check can skip it, which is quadratic in the
+  # number of articles.
+  pkg$article_index %||% set_names(
     path_rel(pkg$vignettes$file_out, "articles"),
     pkg$vignettes$name
   )
